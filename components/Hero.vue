@@ -25,7 +25,7 @@
         </div>
 
         <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-          Your All-in-One
+          <span class="text-[#00AAFD]">AblxTrade</span> – Your All-in-One
           <span class="bg-clip-text italic">Fintech</span>
           Solution
         </h1>

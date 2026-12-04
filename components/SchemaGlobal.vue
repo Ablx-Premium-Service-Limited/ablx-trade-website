@@ -3,13 +3,27 @@ useHead({
     script: [
         {
             type: "application/ld+json",
-            children: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "FinancialService",
-                "name": "AblxTrade",
-                "url": "https://ablxtrade.com",
-                "logo": "https://ablxtrade.com/favi.png",
-                "description": "Experience seamless trading with ABLX Trade. Join us today and take your trading to the next level!",
+            children: JSON.stringify([
+                {
+                    "@context": "https://schema.org",
+                    "@type": "WebSite",
+                    "name": "AblxTrade",
+                    "alternateName": "ablxtrade",
+                    "url": "https://ablxtrade.com",
+                    "potentialAction": {
+                        "@type": "SearchAction",
+                        "target": "https://ablxtrade.com/search?q={search_term_string}",
+                        "query-input": "required name=search_term_string"
+                    }
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FinancialService",
+                    "name": "AblxTrade",
+                    "alternateName": "ablxtrade",
+                    "url": "https://ablxtrade.com",
+                    "logo": "https://ablxtrade.com/favi.png",
+                    "description": "Experience seamless trading with AblxTrade. Join us today and take your trading to the next level!",
                 "address": {
                     "@type": "PostalAddress",
                     "addressLocality": "Nigeria",
@@ -27,7 +41,8 @@ useHead({
                     "https://x.com/ablxtrade",
                     "https://www.instagram.com/ablxtrade/"
                 ]
-            })
+                }
+            ])
         }
     ]
 })

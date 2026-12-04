@@ -6,7 +6,7 @@
         <div class="flex items-center">
           <a href="/">
             <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold text-lg">
-              <img :src="logoSrc" alt="ABLX Logo" class="w-12 h-12" />
+              <img :src="logoSrc" alt="AblxTrade Logo" class="w-12 h-12" />
             </div>
           </a>
         </div>

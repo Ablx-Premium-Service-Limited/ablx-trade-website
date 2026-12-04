@@ -13,10 +13,10 @@
 
 <script setup>
 useHead({
-  title: 'ABLX Trade - Your Gateway to Seamless Trading',
+  title: 'AblxTrade - Your Gateway to Seamless Trading',
   meta: [
-    { name: 'description', content: 'Experience seamless trading with ABLX Trade. Join us today and take your trading to the next level!' },
-    { name: 'keywords', content: 'trading, finance, investment, ABLX Trade, online trading' },
+    { name: 'description', content: 'Experience seamless trading with AblxTrade. Join us today and take your trading to the next level!' },
+    { name: 'keywords', content: 'trading, finance, investment, AblxTrade, ablxtrade, online trading' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
   ],
 });
