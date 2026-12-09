@@ -1,4 +1,6 @@
+import { blogPathForPost } from '#blog-slug'
 import { isUuid, throwSupabaseError } from '../../utils/blogPosts.js'
+import { notifyBlogPaths } from '../../utils/indexnow.js'
 
 export default defineEventHandler(async (event) => {
   try {
@@ -15,26 +17,34 @@ export default defineEventHandler(async (event) => {
     }
 
     const supabase = getSupabaseAdmin()
-    const { data, error } = await supabase
+    const { data: existing, error: findError } = await supabase
       .from('blog_posts')
-      .delete()
+      .select('id, slug, title, status')
       .eq('id', id)
-      .select('id')
+      .maybeSingle()
 
-    if (error) throwSupabaseError(error, 'Failed to delete post')
+    if (findError) throwSupabaseError(findError, 'Failed to delete post')
 
-    if (!data || data.length === 0) {
+    if (!existing) {
       throw createError({
         statusCode: 404,
         statusMessage: 'Post not found or already deleted'
       })
     }
 
+    const { error } = await supabase.from('blog_posts').delete().eq('id', id)
+
+    if (error) throwSupabaseError(error, 'Failed to delete post')
+
+    if (existing.status === 'published') {
+      await notifyBlogPaths([blogPathForPost(existing)])
+    }
+
     return {
       success: true,
       message: 'Post deleted successfully',
       deletedId: id,
-      deletedCount: data.length
+      deletedCount: 1
     }
   } catch (error) {
     if (error.statusCode) throw error

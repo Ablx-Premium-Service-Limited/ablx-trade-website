@@ -1,8 +1,10 @@
+import { blogPathForPost } from '#blog-slug'
 import {
   toDbPost,
   isUuid,
   throwSupabaseError
 } from '../../utils/blogPosts.js'
+import { notifyBlogPaths } from '../../utils/indexnow.js'
 
 export default defineEventHandler(async (event) => {
   assertSameOrigin(event)
@@ -62,6 +64,7 @@ export default defineEventHandler(async (event) => {
 })
 
 async function handleSaveAll(supabase, posts) {
+  const removed = await loadPublishedPaths(supabase)
   const rows = posts.map((post) => toDbPost(post, { forInsert: true }))
 
   const { error: deleteError } = await supabase
@@ -72,6 +75,7 @@ async function handleSaveAll(supabase, posts) {
   if (deleteError) throwSupabaseError(deleteError, 'Failed to clear posts')
 
   if (rows.length === 0) {
+    await notifyBlogPaths(removed)
     return {
       message: 'All blog posts replaced successfully',
       data: { totalPosts: 0, insertedIds: [], action: 'saveAll' }
@@ -85,6 +89,8 @@ async function handleSaveAll(supabase, posts) {
 
   if (error) throwSupabaseError(error, 'Failed to save posts')
 
+  await notifyBlogPaths([...removed, ...pathsForPublished(rows)])
+
   return {
     message: 'All blog posts replaced successfully',
     data: {
@@ -97,12 +103,17 @@ async function handleSaveAll(supabase, posts) {
 
 async function handleUpsert(supabase, posts) {
   const upsertedIds = []
+  const notifyPaths = []
   let matchedCount = 0
   let modifiedCount = 0
   let upsertedCount = 0
 
   for (const post of posts) {
+    const previous = await findExisting(supabase, post)
+    if (previous?.status === 'published') notifyPaths.push(blogPathForPost(previous))
+
     const row = toDbPost(post, { forInsert: true })
+    if (row.status === 'published') notifyPaths.push(blogPathForPost(row))
 
     if (isUuid(post.id)) {
       const { data, error } = await supabase
@@ -157,6 +168,8 @@ async function handleUpsert(supabase, posts) {
     upsertedIds.push(data.id)
   }
 
+  await notifyBlogPaths(notifyPaths)
+
   return {
     message: 'Posts updated/inserted successfully',
     data: {
@@ -177,6 +190,7 @@ async function handleUpdateOne(supabase, post) {
     })
   }
 
+  const previous = await findExisting(supabase, post)
   const row = toDbPost(post)
   const { data, error } = await supabase
     .from('blog_posts')
@@ -193,6 +207,11 @@ async function handleUpdateOne(supabase, post) {
     })
   }
 
+  const notifyPaths = []
+  if (previous?.status === 'published') notifyPaths.push(blogPathForPost(previous))
+  if (row.status === 'published') notifyPaths.push(blogPathForPost(row))
+  await notifyBlogPaths(notifyPaths)
+
   return {
     message: 'Post updated successfully',
     data: {
@@ -202,4 +221,60 @@ async function handleUpdateOne(supabase, post) {
       action: 'updateOne'
     }
   }
+}
+
+function pathsForPublished(rows) {
+  const paths = []
+  for (const row of rows || []) {
+    if (row?.status !== 'published') continue
+    const path = blogPathForPost(row)
+    if (path?.startsWith('/blogs/')) paths.push(path)
+  }
+  return paths
+}
+
+async function loadPublishedPaths(supabase) {
+  const { data, error } = await supabase
+    .from('blog_posts')
+    .select('slug, title, status')
+    .eq('status', 'published')
+
+  if (error) {
+    console.error('[indexnow] could not read published posts:', error.message)
+    return []
+  }
+
+  return pathsForPublished(data)
+}
+
+async function findExisting(supabase, post) {
+  if (isUuid(post?.id)) {
+    const { data, error } = await supabase
+      .from('blog_posts')
+      .select('slug, title, status')
+      .eq('id', post.id)
+      .maybeSingle()
+
+    if (error) {
+      console.error('[indexnow] lookup failed:', error.message)
+      return null
+    }
+    if (data) return data
+  }
+
+  const slug = post?.slug ? String(post.slug) : ''
+  if (!slug) return null
+
+  const { data, error } = await supabase
+    .from('blog_posts')
+    .select('slug, title, status')
+    .eq('slug', slug)
+    .maybeSingle()
+
+  if (error) {
+    console.error('[indexnow] lookup failed:', error.message)
+    return null
+  }
+
+  return data
 }
