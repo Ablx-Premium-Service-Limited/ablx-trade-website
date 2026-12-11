@@ -37,7 +37,13 @@ export default defineNuxtConfig({
   sitemap: {
     strictNuxtContentPaths: true,
     cacheMaxAgeSeconds: 3600,
-    sources: [],
+    // Admin is a login wall. Keeping it in the sitemap is why Search Console
+    // reports those URLs as discovered but not indexed.
+    exclude: ['/admin/**'],
+    sources: ['/api/__sitemap__/urls'],
+  },
+  robots: {
+    disallow: ['/admin'],
   },
   routeRules: {
     '/blogs/**': { 

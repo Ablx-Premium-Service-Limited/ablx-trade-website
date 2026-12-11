@@ -317,6 +317,10 @@ definePageMeta({
   middleware: ["admin-auth-server"],
 });
 
+useHead({
+  meta: [{ name: "robots", content: "noindex, nofollow" }],
+});
+
 
 const router = useRouter();
 
