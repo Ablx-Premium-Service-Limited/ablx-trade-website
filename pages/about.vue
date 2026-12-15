@@ -383,6 +383,8 @@
 <script setup>
 import { onMounted } from 'vue'
 
+const canonicalUrl = 'https://ablxtrade.com/about'
+
 useHead({
   title: 'About - ABLX Trade',
   meta: [
@@ -397,7 +399,7 @@ useHead({
     { property: 'og:type', content: 'article' },
     { property: 'og:title', content: 'About - ABLX Trade' },
     { property: 'og:description', content: 'About Us In a world clouded by crypto scams and inefficiency, a vision for something better emerged. Ablxtrade was established in 2019 to revolutionize the way people trade, pay, and connect in the digital world. Back then, the crypto space was plagued by slow payments, shady practices, and unnecessary complexity. We saw the frustration of' },
-    { property: 'og:url', content: 'https://ablxtrade.com/about/' },
+    { property: 'og:url', content: canonicalUrl },
     { property: 'article:published_time', content: '2024-07-06T12:55:51+00:00' },
     { property: 'article:modified_time', content: '2025-01-27T20:35:41+00:00' },
 
@@ -407,7 +409,7 @@ useHead({
     { name: 'twitter:description', content: 'About Us In a world clouded by crypto scams and inefficiency, a vision for something better emerged. Ablxtrade was established in 2019 to revolutionize the way people trade, pay, and connect in the digital world. Back then, the crypto space was plagued by slow payments, shady practices, and unnecessary complexity. We saw the frustration of' }
   ],
   link: [
-    { rel: 'canonical', href: 'https://ablxtrade.com/about/' }
+    { rel: 'canonical', href: canonicalUrl, key: 'canonical' }
   ]
 });
 

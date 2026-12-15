@@ -2,3 +2,9 @@
   command = "yarn build"
   publish = "dist"
 
+[[redirects]]
+  from = "/about/"
+  to = "/about"
+  status = 301
+  force = true
+

@@ -53,7 +53,10 @@ export default defineNuxtConfig({
     '/admin/**': { 
       ssr: false,
       prerender: false 
-    }
+    },
+    // Trailing-slash duplicate of /about was reported in Search Console
+    // as "Alternate page with proper canonical tag".
+    '/about/': { redirect: { to: '/about', statusCode: 301 } },
   },
   // Empty defaults on purpose: do NOT read process.env.SECRET here or Nuxt
   // will bake values into the Netlify function bundle and secrets-scanning fails.

@@ -23,7 +23,11 @@ useHead({
   link: [
     {
       rel: "canonical",
-      href: "https://ablxtrade.com" + route.path
+      key: "canonical",
+      href: computed(() => {
+        const path = route.path === '/' ? '' : route.path.replace(/\/$/, '')
+        return `https://ablxtrade.com${path}`
+      }),
     }
   ],
 
