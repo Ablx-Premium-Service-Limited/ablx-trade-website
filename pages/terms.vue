@@ -1,52 +1,27 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-gray-950 dark:to-gray-900">
+  <div class="min-h-screen bg-[#F4F7FB] dark:bg-gray-950">
     <!-- Navigation -->
     <Navigation />
 
     <!-- Hero Section -->
-    <section class="pt-16 pb-16 gradient-bg text-white">
+    <section class="pt-24 pb-12">
       <div class="container mx-auto px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto text-center">
-          <div
-            class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/20">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full px-4 py-2 mb-6">
             <i class="fas fa-file-contract mr-2 text-base"></i>
-            <span class="text-sm font-medium">Legal Agreement</span>
+            <span class="text-sm font-semibold">Legal</span>
           </div>
-
-          <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            Terms of <span class="italic">Service</span>
+          <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+            Terms of Service
           </h1>
-
-          <p class="text-lg md:text-xl mb-8 leading-relaxed max-w-3xl mx-auto opacity-95">
-            Please read these terms carefully before using ABLX Trade services. By using our platform, you agree to be
-            bound by these terms.
+          <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+            Please read these terms carefully before using ABLX Trade services.
           </p>
-
-          <div class="flex justify-center space-x-8 md:space-x-12 pt-4">
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-balance-scale"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">Legal Compliance</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-user-check"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">User Agreement</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-shield-alt"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">Platform Rules</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Terms Content -->
+<!-- Terms Content -->
     <section class="py-16 md:py-20 bg-white dark:bg-gray-900">
       <div class="container mx-auto px-4 sm:px-6">
         <div class="max-w-7xl mx-auto">
@@ -505,69 +480,16 @@
 <script setup>
 import { onMounted } from 'vue'
 
-// SEO Meta Data
-useHead({
-  title: 'Terms of Service | ABLX Trade - Legal Agreement & Platform Rules',
-  meta: [
-    {
-      name: 'description',
-      content: 'ABLX Trade Terms of Service. Learn about user agreements, platform rules, fees, prohibited activities, and legal terms for using our financial services across Africa.'
-    },
-    {
-      name: 'keywords',
-      content: 'terms of service, user agreement, legal terms, fintech rules, crypto trading terms, financial services agreement, platform rules'
-    },
-    {
-      property: 'og:title',
-      content: 'Terms of Service - ABLX Trade Legal Agreement'
-    },
-    {
-      property: 'og:description',
-      content: 'Official Terms of Service for ABLX Trade platform. Understand your rights and responsibilities when using our financial services.'
-    },
-    {
-      property: 'og:type',
-      content: 'article'
-    },
-    {
-      name: 'twitter:card',
-      content: 'summary_large_image'
-    },
-    {
-      name: 'twitter:title',
-      content: 'ABLX Trade Terms of Service - Legal Platform Agreement'
-    },
-    {
-      name: 'twitter:description',
-      content: 'Complete Terms of Service for ABLX Trade financial platform and services.'
-    },
-    {
-      name: 'robots',
-      content: 'index, follow'
-    }
+usePageSeo({
+  title: 'Terms of Service | ABLX Trade',
+  description: 'Read the ABLX Trade terms of service, including account rules, platform use and customer responsibilities.',
+  path: '/terms',
+  image: '/og/terms.jpg',
+  imageAlt: 'ABLX Trade terms of service',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Terms of Service', path: '/terms' },
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://ablxtrade.com/terms'
-    }
-  ],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Terms of Service - ABLX Trade",
-        "description": "Legal terms and conditions for using ABLX Trade services",
-        "publisher": {
-          "@type": "Organization",
-          "name": "ABLX Trade",
-          "url": "https://ablxtrade.com"
-        }
-      })
-    }
-  ]
 })
 
 // Terms Sections for Navigation
@@ -591,7 +513,7 @@ const services = [
   },
   {
     title: 'Cross-Border Payments',
-    description: 'Instant money transfers between Nigeria, Kenya, and other African countries'
+    description: 'Send money across borders with available conversion and transfer routes'
   },
   {
     title: 'Bill Payments',

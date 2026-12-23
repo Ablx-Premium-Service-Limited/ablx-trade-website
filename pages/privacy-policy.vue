@@ -1,51 +1,26 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-gray-950 dark:to-gray-900">
+  <div class="min-h-screen bg-[#F4F7FB] dark:bg-gray-950">
     <!-- Navigation -->
     <Navigation />
 
     <!-- Hero Section -->
-    <section class="pt-24 pb-16 gradient-bg text-white">
+    <section class="pt-24 pb-12">
       <div class="container mx-auto px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto text-center">
-          <div
-            class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/20">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full px-4 py-2 mb-6">
             <i class="fas fa-shield-alt mr-2 text-base"></i>
-            <span class="text-sm font-medium">Your Privacy Matters</span>
+            <span class="text-sm font-semibold">Privacy</span>
           </div>
-
-          <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            Privacy <span class="italic">Policy</span>
+          <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+            Privacy Policy
           </h1>
-
-          <p class="text-lg md:text-xl mb-8 leading-relaxed max-w-3xl mx-auto opacity-95">
-            Learn how ABLX protects your financial data and respects your privacy across all our services.
+          <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+            Please read these terms carefully before using ABLX Trade services.
           </p>
-
-          <div class="flex justify-center space-x-8 md:space-x-12 pt-4">
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-lock"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">Bank-Level Security</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-user-shield"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">Data Protection</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-transparency"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">Full Transparency</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Policy Content -->
     <section class="py-16 md:py-20 bg-white dark:bg-gray-900">
       <div class="container mx-auto px-4 sm:px-6">
         <div class="max-w-7xl mx-auto">
@@ -340,69 +315,16 @@
 <script setup>
 import { onMounted } from 'vue'
 
-// SEO Meta Data
-useHead({
-  title: 'Privacy Policy | ABLX Trade - Secure Financial Data Protection',
-  meta: [
-    {
-      name: 'description',
-      content: 'Read ABLX Trade\'s comprehensive Privacy Policy. Learn how we protect your financial data, ensure security, and respect your privacy across Africa.'
-    },
-    {
-      name: 'keywords',
-      content: 'privacy policy, data protection, financial security, africa fintech, crypto privacy, data security, GDPR compliance'
-    },
-    {
-      property: 'og:title',
-      content: 'Privacy Policy - ABLX Trade Data Protection & Security'
-    },
-    {
-      property: 'og:description',
-      content: 'Learn how ABLX Trade protects your financial data with bank-level security and transparent privacy practices.'
-    },
-    {
-      property: 'og:type',
-      content: 'article'
-    },
-    {
-      name: 'twitter:card',
-      content: 'summary_large_image'
-    },
-    {
-      name: 'twitter:title',
-      content: 'ABLX Trade Privacy Policy - Your Data Security Matters'
-    },
-    {
-      name: 'twitter:description',
-      content: 'Comprehensive privacy policy for ABLX Trade services across Africa.'
-    },
-    {
-      name: 'robots',
-      content: 'index, follow'
-    }
+usePageSeo({
+  title: 'Privacy Policy | ABLX Trade',
+  description: 'Read how ABLX Trade, operated by Ablx Premium Service Limited, collects, uses and protects customer data.',
+  path: '/privacy-policy',
+  image: '/og/privacy.jpg',
+  imageAlt: 'ABLX Trade privacy policy',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy-policy' },
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://ablxtrade.com/privacy-policy/'
-    }
-  ],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Privacy Policy - ABLX Trade",
-        "description": "Comprehensive privacy policy detailing data protection practices for ABLX Trade services.",
-        "publisher": {
-          "@type": "Organization",
-          "name": "ABLX Trade",
-          "url": "https://ablxtrade.com/"
-        }
-      })
-    }
-  ]
 })
 
 // Policy Sections for Navigation

@@ -29,8 +29,8 @@ export default defineNuxtConfig({
   },
   site: {
     url: 'https://ablxtrade.com',   // IMPORTANT
-    name: 'AblxTrade',
-    description: 'AblxTrade – Your Gateway to Seamless Trading',
+    name: 'ABLX Trade',
+    description: 'ABLX Trade is built for customers in Nigeria, available in Kenya, and open globally. Trade gift cards and crypto, pay bills, and send money across borders.',
     defaultLocale: 'en'
   },
 

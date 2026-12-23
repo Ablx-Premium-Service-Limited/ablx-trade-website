@@ -16,8 +16,8 @@
         <div v-else-if="error" class="min-h-screen flex items-center justify-center">
             <div class="text-center max-w-md mx-auto">
                 <i class="fas fa-exclamation-triangle text-6xl text-red-500 mb-4"></i>
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Article Not Found</h2>
-                <p class="text-gray-600 dark:text-gray-400 mb-6">The article you're looking for doesn't exist or may have been moved.</p>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">{{ loadFailed ? "Couldn't load article" : "Article Not Found" }}</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">{{ loadFailed ? "The blog is unavailable right now. Please try again in a moment." : "The article you're looking for doesn't exist or may have been moved." }}</p>
                 <NuxtLink to="/blogs"
                     class="gradient-bg text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all duration-300">
                     Back to Blog
@@ -141,7 +141,7 @@
                                             Today
                                         </h3>
                                         <p class="text-gray-700 dark:text-gray-300 mb-6">
-                                            Ready to explore cryptocurrency opportunities in Africa? ABLX provides
+                                            Ready to explore cryptocurrency opportunities? ABLX provides
                                             secure,
                                             user-friendly platforms for trading and managing your digital assets.
                                         </p>
@@ -303,8 +303,7 @@
                                 More <span class="gradient-text">Articles</span> You Might Like
                             </h2>
                             <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                                Explore more insights about cryptocurrency, blockchain, and financial technology in
-                                Africa.
+                                Explore more insights about cryptocurrency, blockchain, and financial technology.
                             </p>
                         </div>
 
@@ -407,6 +406,10 @@
       if (apiResponse.value != null && apiResponse.value.success === false) return true
       return false
     })
+    const loadFailed = computed(() => {
+      const status = apiError.value?.statusCode || apiError.value?.status
+      return Boolean(apiError.value) && status !== 404
+    })
     
     const seoTitle = computed(() => {
       if (error.value && !post.value) return 'Article Not Found | ABLX Blog'
@@ -429,7 +432,7 @@
 
     const seoImage = computed(() => {
       const raw = post.value?.coverImage || post.value?.featuredImage
-      return toAbsoluteAssetUrl(raw) || `${siteUrl}/images/blog-og-default.jpg`
+      return toAbsoluteAssetUrl(raw) || `${siteUrl}/og/blog.jpg`
     })
     
     const seoKeywords = computed(() => 

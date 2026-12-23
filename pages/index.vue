@@ -1,7 +1,8 @@
 <template>
-  <div id="app" class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100">
+  <div id="app" class="bg-[#F4F7FB] dark:bg-gray-950 text-gray-800 dark:text-gray-100">
     <Navigation />
     <Hero />
+    <ServiceSummaries />
     <Features />
     <HowItWorks />
     <Testimonials />
@@ -12,12 +13,12 @@
 </template>
 
 <script setup>
-useHead({
-  title: 'AblxTrade - Your Gateway to Seamless Trading',
-  meta: [
-    { name: 'description', content: 'Experience seamless trading with AblxTrade. Join us today and take your trading to the next level!' },
-    { name: 'keywords', content: 'trading, finance, investment, AblxTrade, ablxtrade, online trading' },
-    { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-  ],
-});
+usePageSeo({
+  title: 'ABLX Trade | Gift Cards, Crypto and Digital Payments',
+  description: 'Explore ABLX Trade for gift card and crypto trading, NGN and KES services, and everyday digital payments. See available services in the app.',
+  path: '/',
+  image: '/og/home.jpg',
+  imageAlt: 'ABLX Trade gift cards, crypto and digital payments',
+  breadcrumbs: [{ name: 'Home', path: '/' }],
+})
 </script>

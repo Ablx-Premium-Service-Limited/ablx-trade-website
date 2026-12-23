@@ -1,55 +1,28 @@
 <template>
-    <div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-gray-950 dark:to-gray-900">
+    <div class="min-h-screen bg-[#F4F7FB] dark:bg-gray-950">
         <!-- Navigation -->
         <Navigation />
 
         <!-- Hero Section -->
-        <section class="pt-24 pb-16 gradient-bg text-white">
+        <section class="pt-24 pb-12">
             <div class="container mx-auto px-4 sm:px-6">
-                <div class="max-w-4xl mx-auto text-center">
-                    <div
-                        class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/20">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full px-4 py-2 mb-6">
                         <i class="fas fa-question-circle mr-2 text-base"></i>
-                        <span class="text-sm font-medium">Frequently Asked Questions</span>
+                        <span class="text-sm font-semibold">Frequently Asked Questions</span>
                     </div>
-
-                    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                        Find Your <span class="italic">Answers</span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+                        Find your answers
                     </h1>
-
-                    <p class="text-lg md:text-xl mb-8 leading-relaxed max-w-3xl mx-auto opacity-95">
+                    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
                         Everything you need to know about ABLX Trade. Can't find the answer you're looking for? Please
                         contact our support team.
                     </p>
-
-                    <!-- Search Bar -->
-                    <div class="max-w-2xl mx-auto mt-8">
+                    <div class="max-w-2xl mt-8">
                         <div class="relative">
                             <input v-model="searchQuery" type="text" placeholder="Search for questions..."
-                                class="w-full px-6 py-4 pl-12 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-blue-100 focus:outline-none focus:ring-2 focus:ring-yellow-300 focus:border-transparent">
-                            <i
-                                class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-blue-100"></i>
-                        </div>
-                    </div>
-
-                    <div class="flex justify-center space-x-8 md:space-x-12 pt-8">
-                        <div class="text-center">
-                            <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                                <i class="fas fa-shield-alt"></i>
-                            </div>
-                            <div class="text-blue-100 text-xs md:text-sm">Secure Trading</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                                <i class="fas fa-bolt"></i>
-                            </div>
-                            <div class="text-blue-100 text-xs md:text-sm">Fast Transactions</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                                <i class="fas fa-headset"></i>
-                            </div>
-                            <div class="text-blue-100 text-xs md:text-sm">24/7 Support</div>
+                                class="w-full px-6 py-4 pl-12 rounded-2xl bg-white dark:bg-gray-800 border border-slate-100 dark:border-gray-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
                         </div>
                     </div>
                 </div>
@@ -94,12 +67,8 @@
                                         <i class="fas fa-question text-sm"></i>
                                     </div>
                                     <div>
-                                        <h3 class="text-lg md:text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">{{ faq.question }}
+                                        <h3 class="text-lg md:text-xl font-bold text-gray-800 dark:text-gray-100">{{ faq.question }}
                                         </h3>
-                                        <div class="text-gray-600 dark:text-gray-400 text-sm transition-all duration-300 overflow-hidden"
-                                            :class="openFaq === faq.id ? 'max-h-0' : 'max-h-6'">
-                                            Click to {{ openFaq === faq.id ? 'collapse' : 'expand' }}
-                                        </div>
                                     </div>
                                 </div>
                                 <div class="text-blue-500 text-xl transition-transform duration-300 flex-shrink-0"
@@ -109,8 +78,7 @@
                             </button>
 
                             <!-- Answer -->
-                            <div class="transition-all duration-300"
-                                :class="openFaq === faq.id ? 'opacity-100' : 'max-h-0 opacity-0'">
+                            <div>
                                 <div class="px-6 pb-6 md:px-8 md:pb-8 border-t border-gray-200 dark:border-gray-700 pt-6">
                                     <div class="prose prose-lg max-w-none text-gray-600 dark:text-gray-400 leading-relaxed">
                                         <div v-html="formatAnswer(faq.answer)"></div>
@@ -259,9 +227,9 @@ const faqs = [
     },
     {
         "id": "9976f4ce-0c64-4c27-a1231-ab76e32af126",
-        "question": "How do I convert my Naira to Shillings on the ABLX Trade App?",
+        "question": "How do I convert currencies on the ABLX Trade App?",
         "category": "trading",
-        "answer": "You can convert Naira (NGN) to Kenyan Shillings (KES) directly on the ABLX Trade App. Simply follow these steps:\n\n1. **Verify Your Account:**\n   Complete your account verification to generate your virtual Naira account.\n\n2. **Deposit Your Naira:**\n   Send money into the virtual account generated for you.\n\n3. **Go to the Convert Section:**\n   Open the Convert feature on the app.\n   Select the currency you are converting from (NGN) and the currency you are converting to (KES or USD).\n   Enter the amount you want to convert.\n\n4. **Confirm Conversion:**\n   Click the Convert button. Your wallet will be credited instantly with the converted amount in NGN, KES, or USD.\n\n5. **Withdraw Your Funds:**\n   To withdraw, simply click the Send button and choose your preferred account or payment method.\n\nThis process is fast, secure, and designed to make currency conversion easy for all users.",
+        "answer": "You can convert supported currencies directly on the ABLX Trade App. Available pairs, including NGN, KES and USD where offered, are shown in the app. Simply follow these steps:\n\n1. **Verify Your Account:**\n   Complete your account verification to generate your virtual account where required.\n\n2. **Deposit Funds:**\n   Send money into the virtual account generated for you, using a supported currency.\n\n3. **Go to the Convert Section:**\n   Open the Convert feature on the app.\n   Select the currency you are converting from and the currency you are converting to.\n   Enter the amount you want to convert.\n\n4. **Confirm Conversion:**\n   Click the Convert button. Your wallet will be credited instantly with the converted amount.\n\n5. **Withdraw Your Funds:**\n   To withdraw, simply click the Send button and choose your preferred account or payment method.\n\nThis process is fast, secure, and designed to make currency conversion easy for all users.",
         "videoUrl": "https://www.youtube.com/embed/6Oe8kDbXzHE"
     },
     {
@@ -374,58 +342,17 @@ const faqs = [
     }
 ]
 
-// SEO Meta Data
-useSeoMeta({
-  title: 'FAQ | ABLX Trade - Frequently Asked Questions & Support',
-  ogTitle: 'FAQ | ABLX Trade - Frequently Asked Questions & Support',
-  description: 'Find answers to frequently asked questions about ABLX Trade. Learn about trading, security, fees, account verification, and more.',
-  ogDescription: 'Find answers to frequently asked questions about ABLX Trade. Learn about trading, security, fees, account verification, and more.',
-  ogImage: 'https://ablxtrade.com/favi.png',
-  ogImageAlt: 'ABLX Trade FAQ',
-  ogUrl: 'https://ablxtrade.com/faqs',
-  ogType: 'website',
-  twitterCard: 'summary_large_image',
-  twitterTitle: 'FAQ | ABLX Trade - Frequently Asked Questions & Support',
-  twitterDescription: 'Find answers to frequently asked questions about ABLX Trade. Learn about trading, security, fees, account verification, and more.',
-  twitterImage: 'https://ablxtrade.com/favi.png',
-  robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
-});
-
-// Set additional head tags
-useHead({
-  htmlAttrs: {
-    lang: 'en'
-  },
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://ablxtrade.com/faqs'
-    }
+usePageSeo({
+  title: 'ABLX Trade FAQs | Accounts, Gift Cards and Payments',
+  description: 'Find answers about ABLX Trade accounts, verification, gift card and crypto transactions, payments, withdrawals and support.',
+  path: '/faqs',
+  image: '/og/faqs.jpg',
+  imageAlt: 'ABLX Trade frequently asked questions',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'FAQs', path: '/faqs' },
   ],
-  meta: [
-    {
-      name: 'keywords',
-      content: 'ABLX Trade FAQ, trading questions, crypto support, gift card trading, account verification, fees, security'
-    }
-  ],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": faqs.map(item => ({
-          "@type": "Question",
-          "name": item.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": item.answer
-          }
-        }))
-      })
-    }
-  ]
-});
+})
 
 // Reactive data
 const searchQuery = ref('')

@@ -1,41 +1,22 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-gray-950 dark:to-gray-900">
+  <div class="min-h-screen bg-[#F4F7FB] dark:bg-gray-950">
     <!-- Navigation -->
     <Navigation />
 
     <!-- Hero Section -->
-    <section class="pt-16 pb-16 gradient-bg text-white">
+    <section class="pt-24 pb-12">
       <div class="container mx-auto px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto text-center">
-          <div
-            class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/20">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full px-4 py-2 mb-6">
             <i class="fas fa-blog mr-2 text-base"></i>
-            <span class="text-sm font-medium">Financial Insights & Updates</span>
+            <span class="text-sm font-semibold">Financial Insights & Updates</span>
           </div>
-
-          <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            ABLX <span class="italic">Blog</span>
+          <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+            ABLX Blog
           </h1>
-
-          <p class="text-lg md:text-xl mb-8 leading-relaxed max-w-3xl mx-auto opacity-95">
-            Stay updated with the latest in African fintech, crypto trends, financial tips, and platform updates.
+          <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+            Stay updated with the latest in global fintech, crypto trends, financial tips, and platform updates.
           </p>
-
-          <!-- Blog Stats -->
-          <div class="flex justify-center space-x-8 md:space-x-12 pt-4">
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">{{ totalPosts }}+</div>
-              <div class="text-blue-100 text-xs md:text-sm">Articles Published</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">10K+</div>
-              <div class="text-blue-100 text-xs md:text-sm">Monthly Readers</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">15+</div>
-              <div class="text-blue-100 text-xs md:text-sm">Expert Writers</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -97,15 +78,33 @@
             </div>
           </div>
 
+          <!-- Load Error State -->
+          <div v-if="!loading && loadError" class="text-center py-16">
+            <div class="max-w-md mx-auto">
+              <i class="fas fa-exclamation-triangle text-6xl text-amber-500 mb-6"></i>
+              <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4">Couldn't load articles</h2>
+              <p class="text-gray-600 dark:text-gray-400 text-lg mb-8 leading-relaxed">
+                The blog feed is unavailable right now. Please try again in a moment.
+              </p>
+              <button
+                type="button"
+                class="px-6 py-3 rounded-full bg-[#1D4ED8] text-white font-semibold hover:bg-[#1E40AF] transition-colors"
+                @click="refreshPosts"
+              >
+                Try again
+              </button>
+            </div>
+          </div>
+
           <!-- No Blog Posts State -->
-          <div v-if="!loading && allPosts.length === 0" class="text-center py-16">
+          <div v-else-if="!loading && allPosts.length === 0" class="text-center py-16">
             <div class="max-w-md mx-auto">
               <div class="mb-8">
                 <i class="fas fa-newspaper text-8xl text-gray-300 dark:text-gray-700 mb-6"></i>
               </div>
               <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4">No Blog Posts Yet</h2>
               <p class="text-gray-600 dark:text-gray-400 text-lg mb-8 leading-relaxed">
-                We're working on creating amazing content for you. Check back soon for the latest insights on African
+                We're working on creating amazing content for you. Check back soon for the latest insights on global
                 fintech, crypto trends, and financial tips.
               </p>
               <div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-500/10 dark:to-purple-500/10 rounded-2xl p-6 border border-blue-100 dark:border-blue-500/20">
@@ -158,7 +157,7 @@
                 <article v-for="post in filteredPosts" :key="post.id"
                   class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 dark:border-gray-700">
                   <div class="relative h-48 overflow-hidden">
-                    <img :src="post.coverImage" :alt="post.title"
+                    <img :src="post.coverImage" :alt="post.title" loading="lazy"
                       class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
                     <div class="absolute top-4 left-4">
                       <span
@@ -256,7 +255,7 @@
                 <div class="space-y-4">
                   <div v-for="post in popularPosts" :key="post.id"
                     class="flex items-start p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-300 group">
-                    <img :src="post.coverImage" :alt="post.title"
+                    <img :src="post.coverImage" :alt="post.title" loading="lazy"
                       class="w-16 h-16 rounded-lg object-cover mr-4 flex-shrink-0">
                     <div>
                       <h4
@@ -343,23 +342,16 @@
 <script setup>
 import { blogPathForPost, blogMetaDescription } from '#blog-slug'
 
-// SEO Configuration
-useSeoMeta({
-  title: 'Blog | ABLX Fintech - Financial Insights, Crypto Trends & Fintech News',
-  description: 'Stay updated with ABLX Blog - Latest fintech insights, cryptocurrency trends, financial tips, and platform updates for African markets.',
-  ogTitle: 'ABLX Fintech Blog - Financial Insights & Crypto Trends',
-  ogDescription: 'Latest fintech insights, cryptocurrency trends, and financial tips from ABLX - Africa\'s leading financial platform.',
-  ogImage: 'https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=1200&h=630&fit=crop&auto=format',
-  twitterCard: 'summary_large_image'
-})
-
-useHead({
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://ablxtrade.com/blogs'
-    }
-  ]
+usePageSeo({
+  title: 'ABLX Trade Blog | Gift Card, Crypto and Payment Guides',
+  description: 'Read practical guides and updates about gift cards, cryptocurrency, digital payments and using ABLX Trade.',
+  path: '/blogs',
+  image: '/og/blog.jpg',
+  imageAlt: 'ABLX Trade blog guides for gift cards, crypto and payments',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blogs' },
+  ],
 })
 
 const route = useRoute()
@@ -505,36 +497,24 @@ const extractPopularTags = () => {
   popularTags.value = uniqueTags
 }
 
-const fetchBlogPosts = async () => {
-  loading.value = true
-  try {
-    const limit = 100
-    const posts = []
-    let page = 1
-    let pages = 1
+const fetchAllPublishedPosts = async () => {
+  const limit = 100
+  const posts = []
+  let page = 1
+  let pages = 1
 
-    do {
-      const response = await fetch(`/api/blog/posts?status=published&limit=${limit}&page=${page}`)
-      const data = await response.json()
-      posts.push(...(data.posts || []))
-      pages = data.pagination?.pages || 1
-      page++
-    } while (page <= pages)
+  do {
+    const data = await $fetch(`/api/blog/posts?status=published&limit=${limit}&page=${page}`)
+    posts.push(...(data.posts || []))
+    pages = data.pagination?.pages || 1
+    page++
+  } while (page <= pages)
 
-    allPosts.value = posts
-    totalPosts.value = posts.length
-
-    // Update category counts based on actual data
-    updateCategoryCounts()
-
-    // Extract popular tags from posts
-    extractPopularTags()
-  } catch (error) {
-    console.error('Error fetching blog posts:', error)
-  } finally {
-    loading.value = false
-  }
+  return posts
 }
+
+const { data: fetchedPosts, pending, error: fetchError, refresh: refreshPosts } = await useAsyncData('blog-index-posts', fetchAllPublishedPosts)
+const loadError = computed(() => Boolean(fetchError.value))
 
 const updateCategoryCounts = () => {
   // Reset counts
@@ -565,6 +545,14 @@ const updateCategoryCounts = () => {
   }
 }
 
+watchEffect(() => {
+  allPosts.value = fetchedPosts.value || []
+  totalPosts.value = allPosts.value.length
+  loading.value = pending.value
+  updateCategoryCounts()
+  extractPopularTags()
+})
+
 onMounted(() => {
   if (typeof window !== 'undefined') {
     const currentHost = window.location.hostname
@@ -574,8 +562,6 @@ onMounted(() => {
     }
   }
 
-  // Fetch blog posts
-  fetchBlogPosts()
 })
 </script>
 

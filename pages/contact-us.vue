@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-gray-950 dark:to-gray-900">
+  <div class="min-h-screen bg-[#F4F7FB] dark:bg-gray-950">
     <!-- Navigation -->
     <Navigation />
 
@@ -25,49 +25,25 @@
     </div>
 
     <!-- Hero Section -->
-    <section class="pt-16 pb-16 gradient-bg text-white">
-      <div class="container mx-auto px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto text-center">
-          <div
-            class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/20">
-            <i class="fas fa-headset mr-2 text-base"></i>
-            <span class="text-sm font-medium">We're Here to Help</span>
-          </div>
+<section class="pt-24 pb-12">
+ <div class="container mx-auto px-4 sm:px-6">
+ <div class="max-w-3xl">
+ <div class="inline-flex items-center bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full px-4 py-2 mb-6">
+ <i class="fas fa-headset mr-2 text-base"></i>
+ <span class="text-sm font-semibold">We're Here to Help</span>
+ </div>
+ <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+ Get in touch
+ </h1>
+ <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+ Have questions about our financial services? Our dedicated support team is ready to assist you with any
+ inquiries.
+ </p>
+ </div>
+ </div>
+</section>
 
-          <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            Get in <span class="italic">Touch</span>
-          </h1>
-
-          <p class="text-lg md:text-xl mb-8 leading-relaxed max-w-3xl mx-auto opacity-95">
-            Have questions about our financial services? Our dedicated support team is ready to assist you with any
-            inquiries.
-          </p>
-
-          <div class="flex justify-center space-x-8 md:space-x-12 pt-4">
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-clock"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">24/7 Support</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-shield-alt"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">Secure Communication</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-                <i class="fas fa-bolt"></i>
-              </div>
-              <div class="text-blue-100 text-xs md:text-sm">Fast Response</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
+<!-- Contact Section -->
     <section class="py-16 md:py-20 bg-white dark:bg-gray-900">
       <div class="container mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-start">
@@ -267,238 +243,16 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 
-// SEO Meta Data
-import { useRuntimeConfig } from '#imports'
-
-const config = useRuntimeConfig()
-const route = useRoute()
-
-// Site configuration
-const siteUrl = config.public.siteUrl || 'https://ablxtrade.com'
-const currentUrl = `${siteUrl}${route.path}`.replace(/\/$/, '') // Remove trailing slash
-
-useHead({
-  title: 'Contact Us | ABLX Fintech - Get in Touch with African Financial Experts',
-  htmlAttrs: {
-    lang: 'en',
-    prefix: 'og: https://ogp.me/ns#'
-  },
-  meta: [
-    // Basic Meta Tags
-    { charset: 'utf-8' },
-    { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=5' },
-    
-    // Primary SEO Meta
-    {
-      name: 'description',
-      content: 'Contact ABLX Fintech for all your financial service inquiries. Get support for crypto trading, cross-border payments, bill payments, and more across Africa.'
-    },
-    {
-      name: 'keywords',
-      content: 'contact ablx, fintech support, crypto trading help, cross-border payments, african finance, customer service, financial support africa, ablx trade contact, crypto help, fintech contact'
-    },
-    
-    // Open Graph Meta
-    {
-      property: 'og:title',
-      content: 'Contact ABLX Fintech - African Financial Services Support'
-    },
-    {
-      property: 'og:description',
-      content: 'Get in touch with ABLX Fintech for expert support on crypto trading, payments, and financial services across Africa.'
-    },
-    {
-      property: 'og:type',
-      content: 'website'
-    },
-    {
-      property: 'og:url',
-      content: currentUrl
-    },
-    {
-      property: 'og:image',
-      content: `${siteUrl}/favi.png`
-    },
-    {
-      property: 'og:image:alt',
-      content: 'ABLX Fintech Contact Us - African Financial Experts'
-    },
-    {
-      property: 'og:image:width',
-      content: '1200'
-    },
-    {
-      property: 'og:image:height',
-      content: '630'
-    },
-    {
-      property: 'og:site_name',
-      content: 'ABLX Fintech'
-    },
-    {
-      property: 'og:locale',
-      content: 'en_US'
-    },
-    
-    // Twitter Card Meta
-    {
-      name: 'twitter:card',
-      content: 'summary_large_image'
-    },
-    {
-      name: 'twitter:title',
-      content: 'Contact ABLX Fintech - Get Financial Support Across Africa'
-    },
-    {
-      name: 'twitter:description',
-      content: 'Reach out to ABLX Fintech for all your financial service needs and inquiries.'
-    },
-    {
-      name: 'twitter:image',
-      content: `${siteUrl}/favi.png`
-    },
-    {
-      name: 'twitter:image:alt',
-      content: 'Contact ABLX Fintech Support Team'
-    },
-    {
-      name: 'twitter:site',
-      content: '@ablxtrade'
-    },
-    {
-      name: 'twitter:creator',
-      content: '@ablxtrade'
-    },
-    
-    // Robots & Crawling
-    {
-      name: 'robots',
-      content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
-    },
-    {
-      name: 'googlebot',
-      content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
-    },
-    {
-      name: 'bingbot',
-      content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
-    },
-    
-    // Additional Meta Tags
-    {
-      name: 'author',
-      content: 'ABLX Fintech'
-    },
-    {
-      name: 'publisher',
-      content: 'ABLX Fintech'
-    },
-    {
-      name: 'theme-color',
-      content: '#1e40af'
-    },
-    
-    // Structured Data Hints
-    {
-      name: 'thumbnail',
-      content: `${siteUrl}/images/contact-thumbnail.jpg`
-    }
+usePageSeo({
+  title: 'Contact ABLX Trade | Customer Support',
+  description: 'Contact ABLX Trade about your account, a transaction or a service. Find the current support channels and how to reach the team.',
+  path: '/contact-us',
+  image: '/og/contact.jpg',
+  imageAlt: 'Contact ABLX Trade customer support',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact-us' },
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: currentUrl
-    },
-    {
-      rel: 'icon',
-      type: 'image/x-icon',
-      href: '/favicon.ico'
-    },
-    {
-      rel: 'apple-touch-icon',
-      sizes: '180x180',
-      href: '/apple-touch-icon.png'
-    },
-    {
-      rel: 'manifest',
-      href: '/site.webmanifest'
-    },
-    {
-      rel: 'alternate',
-      hreflang: 'x-default',
-      href: currentUrl
-    },
-    {
-      rel: 'alternate',
-      hreflang: 'en',
-      href: currentUrl
-    },
-    {
-      rel: 'amphtml',
-      href: `${siteUrl}/amp/contact`
-    }
-  ],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "ContactPage",
-        "name": "Contact ABLX Fintech",
-        "description": "Contact page for ABLX Fintech - African financial services and cryptocurrency trading platform",
-        "url": currentUrl,
-        "breadcrumb": {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": siteUrl
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Contact Us",
-              "item": currentUrl
-            }
-          ]
-        }
-      })
-    },
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "ABLX Fintech",
-        "url": siteUrl,
-        "logo": `${siteUrl}/logo.png`,
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "telephone": "+234-810-9657-477", // Add your actual phone number
-            "contactType": "customer service",
-            "areaServed": "NG", // Add country codes you serve
-            "availableLanguage": ["English"]
-          },
-          {
-            "@type": "ContactPoint",
-            "email": "support@ablxtrade.com", // Add your actual email
-            "contactType": "customer support",
-            "areaServed": "Worldwide",
-            "availableLanguage": ["English"]
-          }
-        ],
-        "sameAs": [
-          "https://x.com/ablxtrade?s=11&t=0wg6bruDtVmOhaFsfSg3TQ",
-          "https://facebook.com/ablxtrade",
-          "https://www.linkedin.com/in/ablxtrade/",
-          "https://www.instagram.com/ablxtrade/?igshid=MzRlODBiNWFlZA%3D%3D"
-        ]
-      })
-    }
-  ]
 })
 
 
@@ -585,11 +339,11 @@ const faqs = [
   },
   {
     question: 'What countries do you currently operate in?',
-    answer: 'We currently serve customers in Nigeria, Kenya, Ghana, and South Africa, with plans to expand to more African countries soon.'
+    answer: 'ABLX Trade is built for customers in Nigeria, available in Kenya, and open globally. Open the app to check the services, currencies and payment options available in your region.'
   },
   {
     question: 'How long do cross-border payments take?',
-    answer: 'Most cross-border payments between Nigeria and Kenya are processed instantly, with a maximum processing time of 2 hours during peak periods.'
+    answer: 'Most cross-border payments are processed instantly, with a maximum processing time of 2 hours during peak periods. Timing can vary by route and is shown in the app.'
   },
   {
     question: 'What cryptocurrencies can I trade on your platform?',

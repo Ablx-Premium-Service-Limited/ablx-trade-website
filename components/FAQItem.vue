@@ -1,42 +1,36 @@
 <template>
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-4 fade-in">
-    <div class="flex justify-between items-center cursor-pointer" @click="$emit('toggle')">
-      <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">{{ faq.question }}</h3>
-      <i :class="`fas fa-chevron-${isActive ? 'up' : 'down'} text-blue-500 dark:text-blue-400 transition-transform duration-300`"></i>
-    </div>
-    <div class="mt-4 text-gray-600 dark:text-gray-400 transition-all duration-300 overflow-hidden"
-      :style="isActive ? { display: 'block' } : { display: 'none' }">
-      <p class="whitespace-pre-line">{{ faq.answer }}</p>
+  <div class="bg-white dark:bg-gray-900 rounded-2xl border border-slate-100 dark:border-gray-800 p-5 mb-3">
+    <button
+      type="button"
+      class="w-full flex justify-between items-center gap-4 text-left"
+      :aria-expanded="isActive ? 'true' : 'false'"
+      @click="$emit('toggle')"
+    >
+      <h3 class="text-base md:text-lg font-bold text-slate-900 dark:text-white">{{ faq.question }}</h3>
+      <i :class="`fas fa-chevron-${isActive ? 'up' : 'down'} text-slate-400`"></i>
+    </button>
+    <div class="mt-3 text-slate-600 dark:text-slate-300">
+      <p class="whitespace-pre-line leading-relaxed" v-html="formatAnswer(faq.answer)"></p>
 
-      <!-- YouTube Video Section -->
-      <div v-if="faq.videoUrl && isActive" class="mt-4">
-        <h4 class="text-md font-semibold text-gray-800 dark:text-gray-200 mb-3 flex items-center">
+      <div v-if="faq.videoUrl" class="mt-4">
+        <h4 class="text-md font-semibold text-slate-800 dark:text-gray-200 mb-3 flex items-center">
           <i class="fas fa-play-circle mr-2 text-red-500"></i>
           Watch Tutorial Video
         </h4>
-        <div class="bg-gray-100 dark:bg-gray-900 rounded-lg overflow-hidden">
-          <iframe class="w-full h-48 md:h-64" :src="`https://www.youtube.com/embed/${getVideoId(faq.videoUrl)}`"
-            :title="`${faq.question} - Tutorial`" frameborder="0"
+        <div class="bg-slate-100 dark:bg-gray-950 rounded-lg overflow-hidden">
+          <iframe
+            class="w-full h-48 md:h-64"
+            :src="`https://www.youtube.com/embed/${getVideoId(faq.videoUrl)}`"
+            :title="`${faq.question} - Tutorial`"
+            frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+            allowfullscreen
+          ></iframe>
         </div>
-        <p class="text-sm text-gray-500 dark:text-gray-500 mt-2">
+        <p class="text-sm text-slate-500 mt-2">
           Learn more with our step-by-step video guide.
         </p>
       </div>
-
-      <!-- Alternative: Simple YouTube Link -->
-      <!-- <div v-if="faq.videoUrl && isActive" class="mt-4">
-        <a 
-          :href="faq.videoUrl" 
-          target="_blank"
-          class="inline-flex items-center px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors duration-300"
-        >
-          <i class="fab fa-youtube mr-2"></i>
-          Watch Tutorial Video
-        </a>
-      </div> -->
     </div>
   </div>
 </template>
@@ -50,26 +44,34 @@ defineProps({
       id: '',
       question: '',
       answer: '',
-      videoUrl: '' // Add videoUrl to the prop definition
-    })
+      videoUrl: '',
+    }),
   },
   isActive: {
     type: Boolean,
-    default: false
-  }
+    default: false,
+  },
 })
 
-defineEmits(['toggle']);
+defineEmits(['toggle'])
 
-// Extract YouTube video ID from various URL formats
+const formatAnswer = (answer) => {
+  if (!answer) return ''
+
+  return answer
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+}
+
 const getVideoId = (url) => {
   if (!url) return ''
 
-  // Handle different YouTube URL formats
   const patterns = [
     /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&?#]+)/,
     /youtube\.com\/watch\?.*v=([^&?#]+)/,
-    /youtu\.be\/([^&?#]+)/
+    /youtu\.be\/([^&?#]+)/,
   ]
 
   for (const pattern of patterns) {
@@ -79,7 +81,6 @@ const getVideoId = (url) => {
     }
   }
 
-  // If no match, return the original string (assuming it's already a video ID)
   return url
 }
 </script>

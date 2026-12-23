@@ -1,6 +1,6 @@
 <template>
   <div
-    class="relative bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100 dark:border-gray-700 h-full flex flex-col group"
+    class="relative bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100 dark:border-gray-700 h-full flex flex-col group feature-card"
     :class="cardClasses">
     <!-- Icon with gradient background -->
     <div class="relative mb-6">
@@ -57,6 +57,21 @@ export default {
 </script>
 
 <style scoped>
+.feature-card {
+  animation: feature-rise 0.7s ease both;
+}
+
+@keyframes feature-rise {
+  from { transform: translateY(14px); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card {
+    animation: none;
+  }
+}
+
 /* Custom scrollbar for feature cards if needed */
 ::-webkit-scrollbar {
   width: 8px;

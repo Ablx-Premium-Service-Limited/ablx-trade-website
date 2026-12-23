@@ -1,57 +1,65 @@
 <template>
-  <footer class="bg-gray-900 text-white py-12">
-    <div class="container mx-auto px-4">
+  <footer class="bg-white dark:bg-gray-950 text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-gray-800 py-12">
+    <div class="container mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
-          <div class="flex items-center mb-4">
-            <div class="w-10 h-10 flex items-center justify-center text-white font-bold text-xl">
-              <img src="/asset-1-1.png" alt="ABLX Logo" class="w-10 h-10" />
-            </div>
+          <div class="flex items-center gap-2 mb-4">
+            <img src="/favi.png" alt="ABLX Trade logo" class="w-9 h-9" />
+            <span class="font-display font-extrabold text-slate-900 dark:text-white">ABLX Trade</span>
           </div>
-          <p class="text-gray-400">Where value meet exchange.</p>
+          <p class="text-slate-500 dark:text-slate-400">Where value meet exchange.</p>
+          <p class="text-slate-500 dark:text-slate-400 mt-3">ABLX Trade is operated by Ablx Premium Service Limited.</p>
+          <p class="mt-3">
+            <a href="mailto:support@ablxtrade.com" class="hover:text-[#1D4ED8]">support@ablxtrade.com</a>
+          </p>
+          <p>
+            <a href="tel:+2348109657477" class="hover:text-[#1D4ED8]">+2348109657477</a> (Nigeria)
+          </p>
+          <p>
+            <a href="tel:+254115392088" class="hover:text-[#1D4ED8]">+254115392088</a> (Kenya)
+          </p>
           <div class="flex space-x-4 mt-4">
-            <a href="https://www.facebook.com/profile.php?id=100095155584258" class="text-gray-400 hover:text-white"><i
+            <a href="https://www.facebook.com/profile.php?id=100095155584258" class="text-slate-400 hover:text-[#1D4ED8]" aria-label="ABLX Trade on Facebook"><i
                 class="fab fa-facebook-f"></i></a>
-            <a href="https://x.com/ablxtrade?s=11&t=0wg6bruDtVmOhaFsfSg3TQ" class="text-gray-400 hover:text-white"><i
+            <a href="https://x.com/ablxtrade?s=11&t=0wg6bruDtVmOhaFsfSg3TQ" class="text-slate-400 hover:text-[#1D4ED8]" aria-label="ABLX Trade on X"><i
                 class="fab fa-twitter"></i></a>
             <a href="https://www.instagram.com/ablxtrade/?igshid=MzRlODBiNWFlZA%3D%3D"
-              class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.linkedin.com/in/ablxtrade/" class="text-gray-400 hover:text-white"><i
+              class="text-slate-400 hover:text-[#1D4ED8]" aria-label="ABLX Trade on Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/ablxtrade/" class="text-slate-400 hover:text-[#1D4ED8]" aria-label="ABLX Trade on LinkedIn"><i
                 class="fab fa-linkedin-in"></i></a>
           </div>
         </div>
 
         <div>
-          <h3 class="text-lg font-bold mb-4">Products</h3>
+          <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Products</h3>
           <ul class="space-y-2">
-            <li class="text-gray-400 hover:text-white">Convert gift cards to fiat</li>
-            <li class="text-gray-400 hover:text-white">Crypto Trading</li>
-            <li class="text-gray-400 hover:text-white">Cross-Border Payments</li>
-            <li class="text-gray-400 hover:text-white">Bill Payments</li>
-            <li class="text-gray-400 hover:text-white">Airtime & Data</li>
+            <li><a href="/sell-gift-cards" class="text-slate-500 hover:text-[#1D4ED8]">Convert gift cards to fiat</a></li>
+            <li><a href="/crypto-trading" class="text-slate-500 hover:text-[#1D4ED8]">Crypto Trading</a></li>
+            <li><a href="/naira-to-kenya-shilling" class="text-slate-500 hover:text-[#1D4ED8]">Cross-Border Payments</a></li>
+            <li><a href="/bill-payments" class="text-slate-500 hover:text-[#1D4ED8]">Bill Payments</a></li>
+            <li><a href="/bill-payments" class="text-slate-500 hover:text-[#1D4ED8]">Airtime & Data</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-lg font-bold mb-4">Company</h3>
+          <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Company</h3>
           <ul class="space-y-2">
-            <li><a href="/about" class="text-gray-400 hover:text-white">About Us</a></li>
-            <li><a href="/blogs" class="text-gray-400 hover:text-white">Blog</a></li>
+            <li><a href="/about" class="text-slate-500 hover:text-[#1D4ED8]">About Us</a></li>
+            <li><a href="/blogs" class="text-slate-500 hover:text-[#1D4ED8]">Blog</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-lg font-bold mb-4">Support</h3>
+          <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Support</h3>
           <ul class="space-y-2">
-            <!-- <li><a href="#" class="text-gray-400 hover:text-white">Help Center</a></li> -->
-            <li><a href="/contact-us" class="text-gray-400 hover:text-white">Contact Us</a></li>
-            <li><a href="/privacy-policy" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
-            <li><a href="/terms" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+            <li><a href="/contact-us" class="text-slate-500 hover:text-[#1D4ED8]">Contact Us</a></li>
+            <li><a href="/privacy-policy" class="text-slate-500 hover:text-[#1D4ED8]">Privacy Policy</a></li>
+            <li><a href="/terms" class="text-slate-500 hover:text-[#1D4ED8]">Terms of Service</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+      <div class="border-t border-slate-100 dark:border-gray-800 mt-8 pt-8 text-center text-slate-500">
         <p>&copy; {{ new Date().getFullYear() }} ABLX Trade. All rights reserved.</p>
       </div>
     </div>
