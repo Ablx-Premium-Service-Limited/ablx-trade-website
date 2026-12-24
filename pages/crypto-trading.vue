@@ -1,5 +1,5 @@
 <template>
-  <ServicePage :page="page" />
+<RichServicePage :page="page" badge="Crypto trading" hero-image="/images/home/design/design-crypto-woman.jpg" hero-alt="Customer checking crypto exchange rates on a phone" :features="features" />
 </template>
 
 <script setup>
@@ -58,15 +58,17 @@ const page = {
   ],
 }
 
+const features = [
+  { title: 'Transparent rates', description: 'Review rate and fees before confirming.', icon: 'fas fa-eye' },
+  { title: 'Secure flow', description: 'Careful asset and network checks.', icon: 'fas fa-shield-alt' },
+  { title: 'Multiple assets', description: 'Supported coins listed in the app.', icon: 'fas fa-coins' },
+]
+
 usePageSeo({
   title: 'Buy and Sell Cryptocurrency | ABLX Trade',
   description: 'Explore supported cryptocurrency buy and sell options on ABLX Trade. Review the available assets, rates and transaction details in the app.',
   path: '/crypto-trading',
   image: '/og/crypto.jpg',
   imageAlt: 'Buy and sell cryptocurrency on ABLX Trade',
-  breadcrumbs: [
-    { name: 'Home', path: '/' },
-    { name: 'Crypto trading', path: '/crypto-trading' },
-  ],
 })
 </script>

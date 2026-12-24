@@ -1,9 +1,9 @@
 <template>
-  <section class="pt-28 pb-16 md:pt-32 md:pb-20 bg-[#F4F7FB] dark:bg-gray-950">
+  <section class="fade-in pt-28 pb-16 md:pt-32 md:pb-20 bg-[#F4F7FB] dark:bg-gray-950">
     <div class="container mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
         <div>
-          <h1 class="text-[2.35rem] leading-[1.1] sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">
             Where value meet exchange.
           </h1>
 
@@ -23,14 +23,14 @@
               class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-700 text-slate-800 dark:text-white font-semibold hover:border-slate-300 transition-colors"
             >
               <i class="fab fa-apple"></i>
-              App Store
+              Get the iOS app
             </a>
             <a
               href="https://play.google.com/store/apps/details?id=app.ablxtrade.com"
               class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-700 text-slate-800 dark:text-white font-semibold hover:border-slate-300 transition-colors"
             >
               <i class="fab fa-google-play"></i>
-              Google Play
+              Get the Android app
             </a>
           </div>
 

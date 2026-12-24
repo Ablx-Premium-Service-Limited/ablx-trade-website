@@ -19,6 +19,5 @@ usePageSeo({
   path: '/',
   image: '/og/home.jpg',
   imageAlt: 'ABLX Trade gift cards, crypto and digital payments',
-  breadcrumbs: [{ name: 'Home', path: '/' }],
 })
 </script>

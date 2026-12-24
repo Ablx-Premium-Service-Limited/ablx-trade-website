@@ -14,7 +14,7 @@
           <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
             ABLX Blog
           </h1>
-          <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
             Stay updated with the latest in global fintech, crypto trends, financial tips, and platform updates.
           </p>
         </div>
@@ -55,7 +55,7 @@
                     <div class="flex items-center">
                       <img
                         :src="featuredPost.author.photo || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face&auto=format'"
-                        :alt="featuredPost.author.name" class="w-10 h-10 rounded-full mr-3">
+                        :alt="featuredPost.author.name" loading="lazy" class="w-10 h-10 rounded-full mr-3">
                       <div>
                         <p class="font-semibold text-gray-800 dark:text-gray-100">{{ featuredPost.author.name }}</p>
                         <p class="text-gray-500 dark:text-gray-400 text-sm">Author</p>
@@ -192,7 +192,7 @@
                       <div class="flex items-center">
                         <img
                           :src="post.author.photo || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face&auto=format'"
-                          :alt="post.author.name" class="w-8 h-8 rounded-full mr-3">
+                          :alt="post.author.name" loading="lazy" class="w-8 h-8 rounded-full mr-3">
                         <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ post.author.name }}</span>
                       </div>
                       <NuxtLink :to="blogPathForPost(post)"
@@ -348,10 +348,6 @@ usePageSeo({
   path: '/blogs',
   image: '/og/blog.jpg',
   imageAlt: 'ABLX Trade blog guides for gift cards, crypto and payments',
-  breadcrumbs: [
-    { name: 'Home', path: '/' },
-    { name: 'Blog', path: '/blogs' },
-  ],
 })
 
 const route = useRoute()

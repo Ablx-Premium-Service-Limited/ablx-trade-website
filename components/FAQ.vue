@@ -1,5 +1,5 @@
 <template>
-  <section id="faq" class="py-16 md:py-20 bg-[#F4F7FB] dark:bg-gray-950">
+  <section id="faq" class="fade-in py-16 md:py-20 bg-[#F4F7FB] dark:bg-gray-950">
     <div class="container mx-auto px-4 sm:px-6">
       <div class="max-w-3xl mx-auto text-center mb-10">
         <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">

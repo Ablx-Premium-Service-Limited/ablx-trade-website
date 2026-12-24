@@ -5,7 +5,7 @@
 <script setup>
 const page = {
   h1: 'Convert Between Naira and Kenyan Shillings with ABLX Trade',
-  intro: 'Need to work with naira and Kenyan shillings? ABLX Trade provides NGN and KES conversion as one of its currency routes for eligible customers. Check the route available to your account and review the rate and any fee shown before confirming.',
+  intro: 'Need to work with naira and Kenyan shillings? ABLX Trade provides NGN and KES conversion options for eligible customers. Check the route available to your account and review the rate and any fee shown before confirming.',
   sections: [
     {
       heading: 'NGN and KES conversion options',
@@ -64,9 +64,5 @@ usePageSeo({
   path: '/naira-to-kenya-shilling',
   image: '/og/conversion.jpg',
   imageAlt: 'Naira to Kenyan shilling conversion on ABLX Trade',
-  breadcrumbs: [
-    { name: 'Home', path: '/' },
-    { name: 'Naira to Kenyan shilling conversion', path: '/naira-to-kenya-shilling' },
-  ],
 })
 </script>

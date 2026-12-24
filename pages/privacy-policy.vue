@@ -14,7 +14,7 @@
           <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
             Privacy Policy
           </h1>
-          <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             Please read these terms carefully before using ABLX Trade services.
           </p>
         </div>
@@ -321,10 +321,6 @@ usePageSeo({
   path: '/privacy-policy',
   image: '/og/privacy.jpg',
   imageAlt: 'ABLX Trade privacy policy',
-  breadcrumbs: [
-    { name: 'Home', path: '/' },
-    { name: 'Privacy Policy', path: '/privacy-policy' },
-  ],
 })
 
 // Policy Sections for Navigation

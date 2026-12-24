@@ -1,5 +1,5 @@
 <template>
-  <section class="py-16 md:py-20 bg-[#F4F7FB] dark:bg-gray-950">
+  <section class="fade-in py-16 md:py-20 bg-[#F4F7FB] dark:bg-gray-950">
     <div class="container mx-auto px-4 sm:px-6">
       <div class="max-w-3xl mb-10">
         <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
@@ -11,7 +11,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article class="bg-white dark:bg-gray-900 rounded-[1.5rem] overflow-hidden border border-slate-100 dark:border-gray-800 shadow-sm">
+        <article class="card-hover bg-white dark:bg-gray-900 rounded-[1.5rem] overflow-hidden border border-slate-100 dark:border-gray-800 shadow-sm">
           <img
             src="/images/home/design/design-gift-woman.jpg"
             alt="Customer reviewing a gift card trade on a smartphone"
@@ -37,7 +37,7 @@
           </div>
         </article>
 
-        <article class="bg-white dark:bg-gray-900 rounded-[1.5rem] overflow-hidden border border-slate-100 dark:border-gray-800 shadow-sm">
+        <article class="card-hover bg-white dark:bg-gray-900 rounded-[1.5rem] overflow-hidden border border-slate-100 dark:border-gray-800 shadow-sm">
           <img
             src="/images/home/design/design-crypto-woman.jpg"
             alt="Customer checking cryptocurrency options on a smartphone"
@@ -63,7 +63,7 @@
           </div>
         </article>
 
-        <article class="bg-white dark:bg-gray-900 rounded-[1.5rem] overflow-hidden border border-slate-100 dark:border-gray-800 shadow-sm">
+        <article class="card-hover bg-white dark:bg-gray-900 rounded-[1.5rem] overflow-hidden border border-slate-100 dark:border-gray-800 shadow-sm">
           <img
             src="/images/home/design/design-bills-woman.jpg"
             alt="Customer paying household bills from a smartphone"
@@ -89,7 +89,7 @@
           </div>
         </article>
 
-        <article class="bg-white dark:bg-gray-900 rounded-[1.5rem] overflow-hidden border border-slate-100 dark:border-gray-800 shadow-sm">
+        <article class="card-hover bg-white dark:bg-gray-900 rounded-[1.5rem] overflow-hidden border border-slate-100 dark:border-gray-800 shadow-sm">
           <img
             src="/images/home/design/design-fx-man.jpg"
             alt="Customer converting currencies on a smartphone"

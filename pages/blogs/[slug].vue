@@ -8,7 +8,7 @@
         <div v-if="loading" class="min-h-screen flex items-center justify-center">
             <div class="text-center">
                 <i class="fas fa-spinner fa-spin text-4xl text-blue-500 mb-4"></i>
-                <p class="text-xl text-gray-600 dark:text-gray-400">Loading article...</p>
+                <p class="text-base text-gray-600 dark:text-gray-400">Loading article...</p>
             </div>
         </div>
 
@@ -31,15 +31,6 @@
             <section class="md:pt-24 pt-10 pb-6 bg-white dark:bg-gray-900">
                 <div class="container mx-auto px-4 sm:px-6">
                     <div class="max-w-7xl mx-auto">
-                        <!-- Breadcrumb -->
-                        <nav class="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400 mb-8 ">
-                            <NuxtLink to="/" class="hover:text-blue-600 transition-colors">Home</NuxtLink>
-                            <i class="fas fa-chevron-right text-xs"></i>
-                            <NuxtLink to="/blogs" class="hover:text-blue-600 transition-colors">Blog</NuxtLink>
-                            <i class="fas fa-chevron-right text-xs"></i>
-                            <span class="text-gray-800 dark:text-gray-100 font-medium">{{ post.tags?.[0] || 'General' }}</span>
-                        </nav>
-
                         <!-- Article Header -->
                         <article class="">
                             <div class="flex items-center mb-6">
@@ -95,7 +86,7 @@
                                     <div v-else>
                                         <!-- Introduction -->
                                         <div id="introduction" class="mb-12">
-                                            <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                                            <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
                                                 This article provides valuable insights into current trends and
                                                 developments in the financial technology space.
                                             </p>
@@ -237,7 +228,7 @@
                                         <div class="space-y-4">
                                             <div v-for="related in relatedPosts" :key="related.id"
                                                 class="flex items-start p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-300 group">
-                                                <img :src="related.coverImage" :alt="related.title"
+                                                <img :src="related.coverImage" :alt="related.title" loading="lazy"
                                                     class="w-16 h-16 rounded-lg object-cover mr-4 flex-shrink-0">
                                                 <div>
                                                     <h4
@@ -266,7 +257,7 @@
                         <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg border border-gray-100 dark:border-gray-700 ">
                             <div class="flex items-start">
                                 <img :src="post.author?.photo || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face&auto=format'"
-                                    :alt="post.author?.name" class="w-20 h-20 rounded-full mr-6">
+                                    :alt="post.author?.name" loading="lazy" class="w-20 h-20 rounded-full mr-6">
                                 <div class="flex-1">
                                     <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">About the Author</h3>
                                     <h4 class="text-lg font-semibold text-blue-600 mb-2">{{ post.author?.name }}</h4>
@@ -311,7 +302,7 @@
                             <article v-for="article in moreArticles" :key="article.id"
                                 class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 dark:border-gray-700 ">
                                 <div class="relative h-48 overflow-hidden">
-                                    <img :src="article.coverImage" :alt="article.title"
+                                    <img :src="article.coverImage" :alt="article.title" loading="lazy"
                                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
                                     <div class="absolute top-4 left-4">
                                         <span
@@ -334,7 +325,7 @@
                                     <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
                                         <div class="flex items-center">
                                             <img :src="article.author?.photo || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face&auto=format'"
-                                                :alt="article.author?.name" class="w-8 h-8 rounded-full mr-3">
+                                                :alt="article.author?.name" loading="lazy" class="w-8 h-8 rounded-full mr-3">
                                             <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ article.author?.name ||
                                                 'ABLX Team' }}</span>
                                         </div>
@@ -448,6 +439,31 @@
       return `${readTime} min read`
     }
     
+    const breadcrumbData = computed(() => ({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: siteUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Blog',
+          item: `${siteUrl}/blogs`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: post.value?.title || 'Article',
+          item: currentUrl.value,
+        },
+      ],
+    }))
+
     // Structured Data for Rich Results
     const structuredData = computed(() => {
       if (!post.value) return null
@@ -484,32 +500,6 @@
         "articleSection": post.value.category || "Fintech"
       }
     })
-    
-    // Breadcrumb Structured Data
-    const breadcrumbData = computed(() => ({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": siteUrl
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blog",
-          "item": `${siteUrl}/blogs`
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": post.value?.title || "Article",
-          "item": currentUrl.value
-        }
-      ]
-    }))
     
     useSeoMeta({
       title: seoTitle,
@@ -576,12 +566,12 @@
           content: seoDescription.value,
         },
       ],
-      script: !structuredData.value
-        ? []
-        : [
-            { type: 'application/ld+json', innerHTML: JSON.stringify(structuredData.value) },
-            { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbData.value) },
-          ],
+      script: [
+        { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbData.value) },
+        ...(structuredData.value
+          ? [{ type: 'application/ld+json', innerHTML: JSON.stringify(structuredData.value) }]
+          : []),
+      ],
     }))
 
     const fetchMoreArticles = async () => {
@@ -877,7 +867,7 @@
 .prose p {
     margin-bottom: 1.5em;
     line-height: 1.7;
-    font-size: 1.125rem;
+    font-size: 1rem;
 }
 
 .prose ul {
@@ -969,25 +959,25 @@ a:focus {
 }
 
 .blog-content :deep(h1) {
-    font-size: 2.25em;
+    font-size: 1.75em;
 }
 
 .blog-content :deep(h2) {
-    font-size: 1.875em;
-}
-
-.blog-content :deep(h3) {
     font-size: 1.5em;
 }
 
-.blog-content :deep(h4) {
+.blog-content :deep(h3) {
     font-size: 1.25em;
+}
+
+.blog-content :deep(h4) {
+    font-size: 1.125em;
 }
 
 .blog-content :deep(p) {
     margin-bottom: 1.5em;
     line-height: 1.7;
-    font-size: 1.125rem;
+    font-size: 1rem;
     color: var(--blog-text);
 }
 

@@ -1,5 +1,5 @@
 <template>
-  <section class="py-10 md:py-14 bg-[#F4F7FB] dark:bg-gray-950" id="hero">
+  <section class="fade-in py-10 md:py-14 bg-[#F4F7FB] dark:bg-gray-950" id="hero">
     <div class="container mx-auto px-4 sm:px-6">
       <div class="rounded-[1.75rem] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white px-6 py-8 md:px-10 md:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div class="max-w-xl">
@@ -23,14 +23,14 @@
             class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-slate-900 font-semibold"
           >
             <i class="fab fa-apple"></i>
-            App Store
+            Get the iOS app
           </a>
           <a
             href="https://play.google.com/store/apps/details?id=app.ablxtrade.com"
             class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-slate-900 font-semibold"
           >
             <i class="fab fa-google-play"></i>
-            Google Play
+            Get the Android app
           </a>
         </div>
       </div>

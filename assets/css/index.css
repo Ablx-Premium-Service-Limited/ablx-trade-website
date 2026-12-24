@@ -38,8 +38,14 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 16px;
+}
+
 body {
   font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
   overflow-x: hidden;
 }
 

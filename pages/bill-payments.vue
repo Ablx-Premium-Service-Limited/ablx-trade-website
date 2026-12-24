@@ -1,5 +1,5 @@
 <template>
-  <ServicePage :page="page" />
+<RichServicePage :page="page" badge="Bill payments" hero-image="/images/home/design/design-bills-woman.jpg" hero-alt="Customer paying household bills on a smartphone" :features="features" />
 </template>
 
 <script setup>
@@ -53,15 +53,17 @@ const page = {
   ],
 }
 
+const features = [
+  { title: 'Fast payments', description: 'Pay bills quickly from your ABLX Trade balance.', icon: 'fas fa-bolt' },
+  { title: 'Clear details', description: 'Review provider and amount before confirming.', icon: 'fas fa-eye' },
+  { title: 'Supported providers', description: 'Coverage and options shown in the app.', icon: 'fas fa-list' },
+]
+
 usePageSeo({
   title: 'Pay Bills Online with ABLX Trade',
   description: 'Use ABLX Trade to access available bill-payment services, including airtime, data, electricity and TV subscriptions where supported.',
   path: '/bill-payments',
   image: '/og/bills.jpg',
   imageAlt: 'Pay bills online with ABLX Trade',
-  breadcrumbs: [
-    { name: 'Home', path: '/' },
-    { name: 'Bill payments', path: '/bill-payments' },
-  ],
 })
 </script>

@@ -33,10 +33,10 @@
         <div>
           <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Products</h3>
           <ul class="space-y-2">
-            <li><a href="/sell-gift-cards" class="text-slate-500 hover:text-[#1D4ED8]">Convert gift cards to fiat</a></li>
-            <li><a href="/crypto-trading" class="text-slate-500 hover:text-[#1D4ED8]">Crypto Trading</a></li>
-            <li><a href="/naira-to-kenya-shilling" class="text-slate-500 hover:text-[#1D4ED8]">Cross-Border Payments</a></li>
-            <li><a href="/bill-payments" class="text-slate-500 hover:text-[#1D4ED8]">Bill Payments</a></li>
+            <li><a href="/sell-gift-cards" class="text-slate-500 hover:text-[#1D4ED8]">Sell gift cards</a></li>
+            <li><a href="/crypto-trading" class="text-slate-500 hover:text-[#1D4ED8]">Crypto trading</a></li>
+            <li><a href="/bill-payments" class="text-slate-500 hover:text-[#1D4ED8]">Bill payments</a></li>
+            <li><a href="/naira-to-kenya-shilling" class="text-slate-500 hover:text-[#1D4ED8]">Naira to Kenyan shilling conversion</a></li>
             <li><a href="/bill-payments" class="text-slate-500 hover:text-[#1D4ED8]">Airtime & Data</a></li>
           </ul>
         </div>
