@@ -40,6 +40,12 @@ export default defineNuxtConfig({
     // Admin is a login wall. Keeping it in the sitemap is why Search Console
     // reports those URLs as discovered but not indexed.
     exclude: ['/admin/**'],
+    urls: [
+      '/sell-gift-cards',
+      '/crypto-trading',
+      '/bill-payments',
+      '/naira-to-kenya-shilling',
+    ],
     sources: ['/api/__sitemap__/urls'],
   },
   robots: {
