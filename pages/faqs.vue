@@ -19,17 +19,7 @@
               Clear answers about ABLX Trade accounts, verification, gift card and crypto transactions, payments, withdrawals, and support.
             </p>
 
-            <div class="relative">
-              <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
-              <input
-                v-model="searchQuery"
-                type="search"
-                aria-label="Search frequently asked questions"
-                placeholder="Search accounts, gift cards, crypto, withdrawals, or support..."
-                class="w-full min-h-[56px] pl-14 pr-6 py-3.5 rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-700 text-slate-900 dark:text-white placeholder:text-slate-400 shadow-sm focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
-              />
-            </div>
-
+            
             <div
               v-if="categories.length > 1"
               role="group"
